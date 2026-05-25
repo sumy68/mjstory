@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MJ Lernförderung – Bewertungen Highlight</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --lila: #6b4fa0;
+    --lila-mid: #9b7fd4;
+    --lila-light: #c9b3ea;
+    --lila-bg: #f5f0ff;
+    --lila-dark: #3d2a6e;
+    --gold: #f0c96a;
+    --white: #ffffff;
+    --story-w: 390px;
+    --story-h: 844px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #1a1a2e;
+    font-family: 'DM Sans', sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+    padding: 40px 20px;
+    min-height: 100vh;
+  }
+
+  .label {
+    color: #888;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    text-align: center;
+  }
+
+  .slide-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .slide {
+    width: var(--story-w);
+    height: var(--story-h);
+    border-radius: 18px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 30px 80px rgba(107,79,160,0.4);
+  }
+
+  /* ========== SLIDE 1 – COVER ========== */
+  .slide-1 {
+    background: linear-gradient(160deg, #3d2a6e 0%, #6b4fa0 50%, #9b7fd4 100%);
+  }
+
+  .slide-1 .bg-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.4;
+  }
+  .slide-1 .orb1 { width: 300px; height: 300px; background: #c9b3ea; top: -80px; right: -80px; }
+  .slide-1 .orb2 { width: 200px; height: 200px; background: #f0c96a; bottom: 100px; left: -60px; }
+
+  .slide-1 .content {
+    position: relative;
+    z-index: 2;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 50px 36px;
+    text-align: center;
+  }
+
+  .slide-1 .stars {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 28px;
+  }
+
+  .slide-1 .star {
+    width: 40px;
+    height: 40px;
+    background: var(--gold);
+    clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+    animation: starPop 0.4s ease both;
+  }
+
+  .slide-1 .star:nth-child(1) { animation-delay: 0.1s; }
+  .slide-1 .star:nth-child(2) { animation-delay: 0.2s; }
+  .slide-1 .star:nth-child(3) { animation-delay: 0.3s; }
+  .slide-1 .star:nth-child(4) { animation-delay: 0.4s; }
+  .slide-1 .star:nth-child(5) { animation-delay: 0.5s; }
+
+  @keyframes starPop {
+    from { transform: scale(0) rotate(-30deg); opacity: 0; }
+    to { transform: scale(1) rotate(0deg); opacity: 1; }
+  }
+
+  .slide-1 .eyebrow {
+    color: var(--lila-light);
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    font-weight: 500;
+  }
+
+  .slide-1 h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 46px;
+    color: white;
+    line-height: 1.1;
+    margin-bottom: 20px;
+  }
+
+  .slide-1 h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .slide-1 .sub {
+    color: rgba(255,255,255,0.75);
+    font-size: 15px;
+    line-height: 1.6;
+    max-width: 280px;
+  }
+
+  .slide-1 .badge {
+    position: absolute;
+    bottom: 60px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.25);
+    backdrop-filter: blur(10px);
+    border-radius: 50px;
+    padding: 10px 24px;
+    color: white;
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  /* ========== SLIDE 2 – WHATSAPP 1 ========== */
+  .slide-2 {
+    background: var(--lila-bg);
+  }
+
+  .slide-2 .header-bar {
+    background: var(--lila);
+    padding: 50px 28px 24px;
+    position: relative;
+  }
+
+  .slide-2 .header-bar .tag {
+    background: rgba(255,255,255,0.2);
+    border-radius: 20px;
+    padding: 4px 14px;
+    color: white;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    display: inline-block;
+    margin-bottom: 12px;
+  }
+
+  .slide-2 .header-bar h2 {
+    font-family: 'Playfair Display', serif;
+    color: white;
+    font-size: 28px;
+    line-height: 1.2;
+  }
+
+  .slide-2 .header-bar h2 span {
+    color: var(--gold);
+    font-style: italic;
+  }
+
+  .wa-card {
+    background: white;
+    border-radius: 20px;
+    margin: 20px 24px;
+    padding: 24px;
+    box-shadow: 0 4px 24px rgba(107,79,160,0.12);
+    position: relative;
+  }
+
+  .wa-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--lila), var(--lila-mid));
+    border-radius: 20px 20px 0 0;
+  }
+
+  .wa-sender {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .wa-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--lila), var(--lila-mid));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+
+  .wa-name {
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--lila-dark);
+  }
+
+  .wa-source {
+    font-size: 10px;
+    color: #888;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .wa-source .dot { width: 6px; height: 6px; background: #25D366; border-radius: 50%; }
+
+  .wa-text {
+    font-size: 14px;
+    line-height: 1.65;
+    color: #333;
+    font-style: italic;
+  }
+
+  .wa-text strong {
+    color: var(--lila);
+    font-style: normal;
+    font-weight: 600;
+  }
+
+  .quote-mark {
+    font-family: 'Playfair Display', serif;
+    font-size: 60px;
+    color: var(--lila-light);
+    line-height: 0.5;
+    margin-bottom: 10px;
+    display: block;
+  }
+
+  .stars-row {
+    display: flex;
+    gap: 4px;
+    margin-top: 14px;
+  }
+
+  .s { color: var(--gold); font-size: 16px; }
+
+  .slide-2 .bottom-logo {
+    position: absolute;
+    bottom: 36px;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+  }
+
+  .bottom-logo .mj {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: var(--lila);
+    font-weight: 700;
+  }
+
+  .bottom-logo .mj-sub {
+    font-size: 10px;
+    color: var(--lila-mid);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+
+  /* ========== SLIDE 3 – WHATSAPP 2 ========== */
+  .slide-3 {
+    background: linear-gradient(180deg, #3d2a6e 0%, #6b4fa0 100%);
+  }
+
+  .slide-3 .top-section {
+    padding: 60px 28px 30px;
+    text-align: center;
+  }
+
+  .slide-3 .top-section .tag {
+    background: rgba(255,255,255,0.15);
+    border-radius: 20px;
+    padding: 5px 16px;
+    color: var(--lila-light);
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    display: inline-block;
+    margin-bottom: 16px;
+  }
+
+  .slide-3 .top-section h2 {
+    font-family: 'Playfair Display', serif;
+    color: white;
+    font-size: 32px;
+    line-height: 1.2;
+  }
+
+  .wa-card-dark {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    margin: 0 24px 16px;
+    padding: 22px;
+  }
+
+  .wa-card-dark .wa-name { color: var(--lila-light); }
+  .wa-card-dark .wa-text { color: rgba(255,255,255,0.9); }
+  .wa-card-dark .quote-mark { color: rgba(255,255,255,0.2); }
+
+  /* ========== SLIDE 4 – GOOGLE REVIEWS ========== */
+  .slide-4 {
+    background: white;
+  }
+
+  .slide-4 .g-header {
+    background: linear-gradient(135deg, var(--lila-dark), var(--lila));
+    padding: 50px 28px 28px;
+  }
+
+  .slide-4 .g-header .g-tag {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+
+  .g-dot { width: 8px; height: 8px; border-radius: 50%; }
+  .g-dot-1 { background: #EA4335; }
+  .g-dot-2 { background: #FBBC05; }
+  .g-dot-3 { background: #34A853; }
+  .g-dot-4 { background: #4285F4; }
+
+  .g-tag-text {
+    color: rgba(255,255,255,0.7);
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+
+  .slide-4 .g-header h2 {
+    font-family: 'Playfair Display', serif;
+    color: white;
+    font-size: 26px;
+    line-height: 1.25;
+  }
+
+  .slide-4 .g-header .rating-big {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 14px;
+  }
+
+  .rating-num {
+    font-size: 48px;
+    font-weight: 700;
+    color: white;
+    line-height: 1;
+  }
+
+  .rating-right .stars-lg { display: flex; gap: 3px; }
+  .stars-lg span { color: var(--gold); font-size: 22px; }
+  .rating-right .count { color: rgba(255,255,255,0.6); font-size: 12px; margin-top: 4px; }
+
+  .g-review {
+    margin: 12px 20px 0;
+    background: var(--lila-bg);
+    border-radius: 14px;
+    padding: 16px 18px;
+    border-left: 3px solid var(--lila-mid);
+  }
+
+  .g-review-name {
+    font-weight: 600;
+    font-size: 13px;
+    color: var(--lila-dark);
+    margin-bottom: 4px;
+  }
+
+  .g-review-text {
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: #555;
+    font-style: italic;
+  }
+
+  .g-review .s-sm { color: var(--gold); font-size: 12px; margin-bottom: 6px; display: block; }
+
+  /* ========== SLIDE 5 – CTA ========== */
+  .slide-5 {
+    background: linear-gradient(160deg, var(--lila-dark) 0%, var(--lila) 60%, var(--lila-mid) 100%);
+  }
+
+  .slide-5 .bg-orb2 {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(70px);
+    opacity: 0.3;
+  }
+  .slide-5 .orb-a { width: 250px; height: 250px; background: var(--gold); top: 50px; right: -60px; }
+  .slide-5 .orb-b { width: 200px; height: 200px; background: white; bottom: 80px; left: -40px; }
+
+  .slide-5 .content {
+    position: relative;
+    z-index: 2;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 60px 36px;
+    text-align: center;
+  }
+
+  .slide-5 .icon-circle {
+    width: 80px;
+    height: 80px;
+    background: rgba(255,255,255,0.15);
+    border: 2px solid rgba(255,255,255,0.3);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+    margin-bottom: 30px;
+  }
+
+  .slide-5 h2 {
+    font-family: 'Playfair Display', serif;
+    color: white;
+    font-size: 38px;
+    line-height: 1.15;
+    margin-bottom: 16px;
+  }
+
+  .slide-5 h2 em { color: var(--gold); font-style: italic; }
+
+  .slide-5 p {
+    color: rgba(255,255,255,0.75);
+    font-size: 15px;
+    line-height: 1.6;
+    max-width: 280px;
+    margin-bottom: 40px;
+  }
+
+  .cta-btn {
+    background: var(--gold);
+    color: var(--lila-dark);
+    border-radius: 50px;
+    padding: 16px 36px;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 0.5px;
+    display: inline-block;
+    margin-bottom: 16px;
+    box-shadow: 0 8px 30px rgba(240,201,106,0.4);
+  }
+
+  .cta-sub {
+    color: rgba(255,255,255,0.5);
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .slide-5 .watermark {
+    position: absolute;
+    bottom: 36px;
+    font-family: 'Playfair Display', serif;
+    font-size: 14px;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 1px;
+  }
+</style>
+</head>
+<body>
+
+<!-- SLIDE 1 – COVER -->
+<div class="slide-wrap">
+  <div class="label">Slide 1 — Cover</div>
+  <div class="slide slide-1">
+    <div class="bg-orb orb1"></div>
+    <div class="bg-orb orb2"></div>
+    <div class="content">
+      <div class="stars">
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+      </div>
+      <div class="eyebrow">MJ Lernförderung · Hannover</div>
+      <h1>Das sagen<br>unsere <em>Familien</em></h1>
+      <p class="sub">Echte Stimmen. Echte Ergebnisse. Echtes Vertrauen.</p>
+    </div>
+    <div class="badge">⭐ 5,0 auf Google · WhatsApp Bewertungen</div>
+  </div>
+</div>
+
+<!-- SLIDE 2 – WHATSAPP 3 PLATZHALTER -->
+<div class="slide-wrap">
+  <div class="label">Slide 2 — WhatsApp Screenshots hier einfügen</div>
+  <div class="slide slide-2">
+    <div class="header-bar">
+      <div class="tag">💬 WhatsApp Feedback</div>
+      <h2>Das sagen<br>unsere <span>Schüler</span></h2>
+    </div>
+
+    <div style="margin: 16px 24px 10px; border: 2.5px dashed var(--lila-mid); border-radius: 16px; height: 190px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; background: rgba(155,127,212,0.08);">
+      <div style="font-size: 32px;">📱</div>
+      <div style="color: var(--lila); font-weight: 600; font-size: 13px;">WhatsApp Screenshot 1</div>
+      <div style="color: var(--lila-mid); font-size: 11px; text-align: center;">Hier einfügen</div>
+    </div>
+
+    <div style="margin: 0 24px 10px; border: 2.5px dashed var(--lila-mid); border-radius: 16px; height: 190px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; background: rgba(155,127,212,0.08);">
+      <div style="font-size: 32px;">📱</div>
+      <div style="color: var(--lila); font-weight: 600; font-size: 13px;">WhatsApp Screenshot 2</div>
+      <div style="color: var(--lila-mid); font-size: 11px; text-align: center;">Hier einfügen</div>
+    </div>
+
+    <div style="margin: 0 24px; border: 2.5px dashed var(--lila-mid); border-radius: 16px; height: 190px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; background: rgba(155,127,212,0.08);">
+      <div style="font-size: 32px;">📱</div>
+      <div style="color: var(--lila); font-weight: 600; font-size: 13px;">WhatsApp Screenshot 3</div>
+      <div style="color: var(--lila-mid); font-size: 11px; text-align: center;">Hier einfügen</div>
+    </div>
+
+    <div class="bottom-logo">
+      <div class="mj">MJ Lernförderung</div>
+      <div class="mj-sub">Hannover</div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 4 – GOOGLE REVIEWS -->
+<div class="slide-wrap">
+  <div class="label">Slide 4 — Google Bewertungen</div>
+  <div class="slide slide-4">
+    <div class="g-header">
+      <div class="g-tag">
+        <div class="g-dot g-dot-1"></div>
+        <div class="g-dot g-dot-2"></div>
+        <div class="g-dot g-dot-3"></div>
+        <div class="g-dot g-dot-4"></div>
+        <span class="g-tag-text">Google Rezensionen</span>
+      </div>
+      <h2>Unsere Google<br>Bewertungen</h2>
+      <div class="rating-big">
+        <div class="rating-num">5,0</div>
+        <div class="rating-right">
+          <div class="stars-lg">
+            <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+          </div>
+          <div class="count">Alle Bewertungen · 5/5</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="g-review">
+      <span class="s-sm">★★★★★</span>
+      <div class="g-review-name">Diana Schumacher</div>
+      <div class="g-review-text">„Unglaublich engagiert und empathisch. Gerade im Bereich Neurodivergenz fühlt man sich hier wirklich verstanden. Absolute Herzensempfehlung!"</div>
+    </div>
+
+    <div class="g-review">
+      <span class="s-sm">★★★★★</span>
+      <div class="g-review-name">Souad Jouhair</div>
+      <div class="g-review-text">„Die Noten haben sich bereits nach kurzer Zeit verbessert, und er hat endlich wieder Freude am Lernen."</div>
+    </div>
+
+    <div class="g-review">
+      <span class="s-sm">★★★★★</span>
+      <div class="g-review-name">Dana Amache</div>
+      <div class="g-review-text">„Sehr engagierte und geduldige Nachhilfe mit klaren Erklärungen, absolut empfehlenswert 👍"</div>
+    </div>
+
+    <div class="g-review">
+      <span class="s-sm">★★★★★</span>
+      <div class="g-review-name">Rand Haji Sadalla</div>
+      <div class="g-review-text">„So tolle Lehrer. Sehr erfahrene Mitarbeiter, sehr schön :)"</div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 5 – CTA -->
+<div class="slide-wrap">
+  <div class="label">Slide 5 — CTA / Abschluss</div>
+  <div class="slide slide-5">
+    <div class="bg-orb2 orb-a"></div>
+    <div class="bg-orb2 orb-b"></div>
+    <div class="content">
+      <div class="icon-circle">🎓</div>
+      <h2>Dein Kind<br>verdient das <em>Beste</em></h2>
+      <p>Individuelle Förderung, erfahrene Lehrkräfte und echte Ergebnisse — in Hannover seit Jahren vertraut.</p>
+      <div class="cta-btn">Jetzt Erstgespräch buchen</div>
+      <div class="cta-sub">kostenlos & unverbindlich</div>
+    </div>
+    <div class="watermark">MJ Lernförderung · Hannover</div>
+  </div>
+</div>
+
+</body>
+</html>
